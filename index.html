@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Home – Plataforma Italia–Argentina</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- ===================================================
+         HEADER SUPERIOR: LOGO + CTAS (SIN MENÚ CENTRAL)
+     ==================================================== -->
+    <header>
+        <div class="header-inner">
+            <!-- Logo TrevisaniCuyo -->
+            <div class="logo">
+                <div class="logo-mark">TC</div>
+                <span>TrevisaniCuyo</span>
+            </div>
+
+            <!-- Espaciador flexible para que las CTAs se vayan a la derecha -->
+            <div class="header-spacer"></div>
+
+            <!-- Selector de idioma + CTA principal -->
+            <div class="header-cta">
+                <button class="btn btn-ghost">ES / IT</button>
+                <button class="btn btn-primary">Conectar mi proyecto →</button>
+            </div>
+        </div>
+    </header>
+    <div class="page">
+        <!-- ===================================================
+         MENÚ LATERAL VERTICAL (CÍRCULOS + TEXTO HOVER)
+     ==================================================== -->
+        <nav class="side-nav">
+            <ul>
+                <li>
+                    <a href="#quienes-somos">
+                        <span class="side-nav-dot"></span>
+                        <span class="side-nav-label">Quiénes somos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#italia-argentina">
+                        <span class="side-nav-dot"></span>
+                        <span class="side-nav-label">Italia–Argentina</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#oportunidades">
+                        <span class="side-nav-dot"></span>
+                        <span class="side-nav-label">Oportunidades</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#ia">
+                        <span class="side-nav-dot"></span>
+                        <span class="side-nav-label">IA Aplicada</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#convenios">
+                        <span class="side-nav-dot"></span>
+                        <span class="side-nav-label">Convenios</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#revista">
+                        <span class="side-nav-dot"></span>
+                        <span class="side-nav-label">Revista</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contacto">
+                        <span class="side-nav-dot"></span>
+                        <span class="side-nav-label">Contacto</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- ===================================================
+             CONTENIDO PRINCIPAL
+        ==================================================== -->
+        <main>
+
+            <!-- ===================================================
+             HERO PRINCIPAL: FONDO ITALIA + TEXTO CENTRADO
+     ==================================================== -->
+            <section class="hero">
+                <div class="hero-inner">
+                    <!-- Etiqueta superior: Plataforma binacional -->
+                    <div class="hero-highlight">
+                        <span class="hero-pill-flag">
+                            <span class="flag-pill it"></span>
+                            <span class="flag-pill ar"></span>
+                        </span>
+                        <span>Plataforma binacional</span>
+                    </div>
+
+                    <!-- Título principal -->
+                    <h1>
+                        Unimos raíces.<br />
+                        <span>Creamos futuro.</span>
+                    </h1>
+
+                    <!-- Subtítulo / descripción corta -->
+                    <p>
+                        Conectamos empresas, instituciones y comunidades entre Italia y Argentina,
+                        transformando oportunidades en proyectos concretos con apoyo tecnológico e institucional.
+                    </p>
+
+                    <!-- Botones principales -->
+                    <div class="hero-cta-row">
+                        <button class="btn btn-primary">Ver oportunidades</button>
+                        <button class="btn btn-ghost">Sumarme a la red</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 BUSCADOR INTELIGENTE (MINIMALISTA)
+                 Solo input + ícono IA + placeholder explicativo
+            ==================================================== -->
+            <section class="search-section">
+                <div class="search-card">
+                    <div class="search-pill">
+                        <div class="search-icon">IA</div>
+                        <input class="search-input" type="text"
+                            placeholder="Buscar proyectos, convenios, ciudades, instituciones o artículos…" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- ITALIA – MENDOZA CONECTADAS -->
+            <section class="maps-section" id="italia-argentina">
+                <!-- Título y bajada centrados -->
+                <h2 class="section-title">Italia y Mendoza conectadas en una sola plataforma</h2>
+                <p class="section-subtitle">
+                    Desde ciudades italianas hasta la Cordillera de los Andes y los viñedos mendocinos:
+                    la plataforma traduce, organiza y presenta oportunidades para ambos lados del Atlántico.
+                </p>
+
+                <!-- Bloque visual: Italia ↔ Mendoza -->
+                <div class="maps-visual">
+                    <!-- Lado Italia -->
+                    <figure class="maps-side maps-side-italy">
+                        <div class="maps-image-frame">
+                            <img src="TU_IMAGEN_ITALIA.png" alt="Paisaje de Italia" class="maps-image" />
+                        </div>
+                        <figcaption class="maps-side-caption">
+                            <h3 class="maps-side-title">Italia · Roma, Milán, Turín…</h3>
+                            <p class="maps-side-text">
+                                Ecosistema institucional y empresarial: universidades, cámaras, regiones y
+                                ciudades italianas interesadas en vinculación con Argentina.
+                            </p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Conector central con flechas curvas -->
+                    <div class="maps-connector-curved">
+                        <svg class="maps-connector-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <defs>
+                                <!-- Punta verde (Italia → Mendoza) -->
+                                <marker id="arrow-head-green" markerWidth="10" markerHeight="10" refX="8" refY="3"
+                                    orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L8,3 L0,6 Z" fill="#22c55e" />
+                                </marker>
+
+                                <!-- Punta celeste (Mendoza → Italia) -->
+                                <marker id="arrow-head-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3"
+                                    orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L8,3 L0,6 Z" fill="#22d3ee" />
+                                </marker>
+
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Italia → Mendoza -->
+                            <path class="arrow-path arrow-path-it-ar" d="M 20 150 C 110 40 190 40 280 150"
+                                pathLength="1" />
+
+                            <!-- Mendoza → Italia -->
+                            <path class="arrow-path arrow-path-ar-it" d="M 20 50 C 110 160 190 160 280 50"
+                                pathLength="1" />
+                        </svg>
+                        <p class="maps-connector-text">
+                            Proyectos, convenios, misiones y oportunidades que viajan en ambas direcciones.
+                        </p>
+                    </div>
+
+                    <!-- Lado Mendoza -->
+                    <figure class="maps-side maps-side-mendoza">
+                        <div class="maps-image-frame">
+                            <img src="TU_IMAGEN_MENDOZA.png" alt="Viñedos y cordillera en Mendoza" class="maps-image" />
+                        </div>
+                        <figcaption class="maps-side-caption">
+                            <h3 class="maps-side-title">Argentina · Mendoza y región cuyana</h3>
+                            <p class="maps-side-text">
+                                Innovación entre viñedos y cordillera: provincias, municipios, pymes
+                                y organizaciones sociales que buscan aliados en Europa para sus proyectos.
+                            </p>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <!-- Texto de cierre -->
+                <p class="maps-caption">
+                    Las flechas iluminadas entre Italia y Mendoza representan un flujo permanente de cooperación:
+                    misiones, intercambios, convenios, becas y proyectos que la plataforma ayuda a diseñar,
+                    traducir y presentar en ambos sentidos.
+                </p>
+            </section>
+
+
+            <!-- ===================================================
+                 QUIÉNES SOMOS / RESUMEN EN TARJETAS
+            ==================================================== -->
+            <section id="quienes-somos">
+                <h2 class="section-title">Quiénes somos y qué hacemos</h2>
+                <p class="section-subtitle">
+                    Una plataforma que conecta proyectos reales, instituciones y personas entre Italia y Argentina,
+                    con base en Mendoza y mirada internacional.
+                </p>
+
+                <div class="cards-3">
+                    <!-- Card 1: Quiénes somos -->
+                    <div class="card">
+                        <div class="card-inner">
+                            <div class="pill"><span class="pill-dot"></span>Quiénes somos</div>
+                            <h3 class="card-title">Conexión binacional con base en Mendoza</h3>
+                            <p class="card-text">
+                                Equipo con experiencia en cooperación Italia–Argentina, acompañando proyectos
+                                económicos, culturales y educativos desde la idea hasta la implementación.
+                            </p>
+                            <button class="card-btn">Ver más sobre nosotros</button>
+
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Italia–Argentina -->
+                    <div class="card">
+                        <div class="card-inner">
+                            <div class="pill"><span class="pill-dot"></span>Italia–Argentina</div>
+                            <h3 class="card-title">Puentes entre territorios y comunidades</h3>
+                            <p class="card-text">
+                                Un mapa vivo de oportunidades, misiones, intercambios y alianzas que conectan ciudades,
+                                regiones y personas a ambos lados del Atlántico.
+                            </p>
+                            <button class="card-btn">Explorar la conexión</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Acompañamiento -->
+                    <div class="card">
+                        <div class="card-inner">
+                            <div class="pill"><span class="pill-dot"></span>Acompañamiento</div>
+                            <h3 class="card-title">Un socio para traducir y presentar tu proyecto</h3>
+                            <p class="card-text">
+                                Desde la primera llamada hasta la firma del convenio: diseño, redacción y seguimiento
+                                con enfoque binacional.
+                            </p>
+                            <button class="card-btn">Conocer el acompañamiento</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===================================================
+                 OPORTUNIDADES DESTACADAS (ESTILO MARKETPLACE)
+            ==================================================== -->
+            <section id="oportunidades">
+                <h2 class="section-title">Oportunidades destacadas</h2>
+                <p class="section-subtitle">
+                    Un catálogo estilo marketplace con líneas de financiamiento, convocatorias, becas y programas
+                    europeos conectados con actores de Italia y Argentina.
+                </p>
+
+                <div class="market-grid">
+                    <!-- Oportunidad 1 -->
+                    <div class="market-card">
+                        <div class="market-tag">Convocatoria</div>
+                        <div class="market-title">Fondo europeo para proyectos culturales italo-argentinos</div>
+                        <div class="market-meta">Cierre: 30/06 · Monto estimado: hasta €100.000</div>
+                        <div class="market-pill">Cultura · Municipios</div>
+                    </div>
+
+                    <!-- Oportunidad 2 -->
+                    <div class="market-card">
+                        <div class="market-tag">Programa</div>
+                        <div class="market-title">Misiones universitarias Italia–Mendoza</div>
+                        <div class="market-meta">
+                            Intercambios académicos, becas cortas y proyectos de investigación conjunta.
+                        </div>
+                        <div class="market-pill">Universidades · Investigación</div>
+                    </div>
+
+                    <!-- Oportunidad 3 -->
+                    <div class="market-card">
+                        <div class="market-tag">Línea de crédito</div>
+                        <div class="market-title">Financiamiento para pymes exportadoras de la región cuyana</div>
+                        <div class="market-meta">Tasas preferenciales y asistencia técnica con socios italianos.</div>
+                        <div class="market-pill">Pymes · Exportación</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 REVISTA DESTACADA / DISEÑO TIPO MAGAZINE
+            ==================================================== -->
+            <section>
+                <h2 class="section-title">Revista · artículos destacados</h2>
+                <p class="section-subtitle">
+                    Historias que muestran cómo se transforma un proyecto cuando cruza el Atlántico: casos reales,
+                    entrevistas y notas de análisis.
+                </p>
+
+                <div class="mag-grid">
+                    <!-- Artículo principal -->
+                    <article class="mag-main">
+                        <div class="mag-main-img">
+                            <!-- 👉 ACÁ CAMBIÁS EL SRC POR TU IMAGEN -->
+                            <img src="IMAGEN_REVISTA_PRINCIPAL.png"
+                                alt="De los viñedos mendocinos a las mesas italianas" />
+                        </div>
+
+                        <div class="mag-main-body">
+                            <div class="mag-tag">Caso real</div>
+                            <h3>De los viñedos mendocinos a las mesas italianas</h3>
+                            <p>
+                                Cómo una pyme familiar articuló con cámaras italianas, obtuvo financiamiento europeo
+                                y abrió nuevos mercados para sus vinos de montaña.
+                            </p>
+                            <div class="mag-meta">Leer historia completa →</div>
+                        </div>
+                    </article>
+
+                    <!-- Artículos secundarios -->
+                    <aside class="mag-side">
+                        <div class="mag-side-list">
+                            <div class="mag-side-item">
+                                <strong>Universidades que piensan en clave binacional</strong>
+                                <span class="mag-meta">
+                                    Programas conjuntos entre Italia y Argentina para formar perfiles globales.
+                                </span>
+                            </div>
+                            <div class="mag-side-item">
+                                <strong>Ciudades que cooperan más allá del turismo</strong>
+                                <span class="mag-meta">
+                                    Intercambios sobre movilidad sostenible, cultura y desarrollo urbano.
+                                </span>
+                            </div>
+                            <div class="mag-side-item">
+                                <strong>Lecciones aprendidas en proyectos italo-argentinos</strong>
+                                <span class="mag-meta">
+                                    Buenas prácticas para evitar errores en futuras alianzas.
+                                </span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 CTA FINAL: CONTACTO / PROYECTO
+            ==================================================== -->
+            <section class="cta-section" id="contacto">
+                <div class="cta-box">
+                    <div class="cta-content">
+                        <h2>¿Tenés un proyecto que merece cruzar fronteras?</h2>
+                        <p>
+                            Te ayudamos a traducirlo, presentarlo y conectarlo con las personas correctas en Italia y
+                            Argentina. Un solo punto de entrada, múltiples puertas que se abren.
+                        </p>
+                        <div class="hero-cta-row" style="justify-content:center;">
+                            <button class="btn btn-primary">Agendar una reunión</button>
+                            <button class="btn btn-ghost btn-ghost-light">
+                                Enviar mi proyecto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===================================================
+             FOOTER
+        ==================================================== -->
+        <footer>
+            <div class="footer-inner">
+                <div>© 2025 TrevisaniCuyo · Plataforma Italia–Argentina</div>
+                <div>Política de privacidad · Términos y condiciones</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JS para el menú circular y demás interacciones -->
+    <script src="index.js" defer></script>
+</body>
+
+</html>

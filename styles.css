@@ -1,0 +1,1318 @@
+/* =========================================================
+   VARIABLES GLOBALES + RESET
+========================================================= */
+:root {
+  --bg: #0d0c17;
+  --bg-alt: #ffffff;
+
+  --primary: #2563eb;
+  --secondary: #16a34a;
+  --accent: #f97316;
+
+  --text-main: #0f172a;
+  --text-muted: #6b7280;
+
+  --border-soft: rgba(148, 163, 184, 0.35);
+
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+main {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: var(--bg); /* ahora usa #0D0C17 */
+  color: #e5e7eb; /* texto base clarito */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-left: 0;
+  padding-top: 0; /* IMPORTANTÍSIMO */
+}
+
+/* =========================================================
+   BOTONES GENERALES
+========================================================= */
+
+.btn {
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #22c55e, #16a34a, #22d3ee);
+  color: #020617;
+  box-shadow: 0 14px 30px rgba(34, 197, 94, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+}
+.btn-ghost:hover {
+  background: rgba(220, 222, 228, 0.03);
+  color: var(--text-muted);
+}
+
+.btn-ghost-light {
+  background: transparent;
+  border: 1px solid rgba(248, 250, 252, 0.9);
+  color: #f9fafb;
+}
+.btn-ghost-light:hover {
+  background: rgba(15, 23, 42, 0.18);
+}
+
+/* =========================================================
+   HEADER SUPERIOR (LOGO + CTAS)
+   Transparente con blur
+========================================================= */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.12); /* glass suave */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  /* 👉 línea más marcada + pequeña sombra */
+  border-bottom: 1px solid rgba(15, 23, 42, 0.5);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+}
+
+.header-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.8rem 2rem 0.8rem calc(2rem + 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+/* Logo */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 20% 0%, #f97316 0, transparent 55%),
+    radial-gradient(circle at 80% 100%, #22c55e 0, transparent 60%),
+    linear-gradient(135deg, #2563eb, #16a34a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f9fafb;
+  font-size: 0.85rem;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Botón ES / IT en el header */
+header .btn-ghost {
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(248, 250, 252, 0.9);
+  color: #f9fafb;
+}
+
+header .btn-ghost:hover {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(190, 242, 100, 0.95);
+  color: #f9fafb;
+}
+
+/* CTAs header */
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* =========================================================
+   MENÚ LATERAL VERTICAL (CÍRCULOS + TEXTO EN HOVER)
+========================================================= */
+
+.side-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* CENTRADO VERTICAL REAL */
+  z-index: 200;
+  pointer-events: none;
+}
+
+.side-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0; /* IMPORTANTE */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Línea vertical por el centro de los puntos, transparente sobre el hero */
+.side-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  width: 2px;
+  margin: auto; /* centra la línea */
+  height: 60%; /* opcional, queda más fino */
+  background: rgba(6, 9, 17, 0.25);
+  box-shadow: 0 0 10px rgba(15, 23, 42, 0.35);
+}
+
+/* Link */
+.side-nav a {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem; /* antes 0.75rem */
+  color: #e5e7eb; /* más legible sobre el fondo oscuro */
+  padding-left: 40px;
+}
+
+/* Punto */
+.side-nav-dot {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #0f172a;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.7), 0 0 12px rgba(15, 23, 42, 0.8);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Etiqueta */
+.side-nav-label {
+  margin-left: 16px;
+  white-space: nowrap;
+  padding: 5px 12px; /* un poco más grande */
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f9fafb;
+  font-size: 0.8rem; /* antes 0.75rem */
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* hover gris suave, sin verde fosforescente */
+.side-nav a:hover .side-nav-dot {
+  background-color: #e5e7eb; /* gris claro */
+  border-color: #e5e7eb;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.85),
+    0 0 14px rgba(148, 163, 184, 0.9); /* glow gris */
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.side-nav a:hover .side-nav-label {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* ==============================
+   ANIMACIÓN ENTRADA NAV LATERAL
+   Puntos uno detrás de otro
+============================== */
+
+/* Estado inicial de cada item */
+.side-nav li {
+  opacity: 0;
+  transform: translateX(-12px);
+  animation: sideNavIn 0.6s ease-out forwards;
+}
+
+/* Delays escalonados */
+.side-nav li:nth-child(1) {
+  animation-delay: 0.15s;
+}
+.side-nav li:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.side-nav li:nth-child(3) {
+  animation-delay: 0.35s;
+}
+.side-nav li:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.side-nav li:nth-child(5) {
+  animation-delay: 0.55s;
+}
+.side-nav li:nth-child(6) {
+  animation-delay: 0.65s;
+}
+.side-nav li:nth-child(7) {
+  animation-delay: 0.75s;
+}
+
+@keyframes sideNavIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   HERO PRINCIPAL
+   Fondo ocupa todo el ancho y queda detrás del nav
+========================================================= */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 0;
+  background: linear-gradient(
+      135deg,
+      rgba(12, 11, 23, 0.9),
+      rgba(12, 11, 23, 0.6)
+    ),
+    url("italia.png") center center / cover no-repeat;
+  color: #f9fafb;
+  overflow: visible;
+  max-width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -100px; /* se mete más en la sección clara */
+  height: 280px; /* faja más alta */
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 11, 23, 0) 0%,
+    /* transparente sobre la foto */ rgba(12, 11, 23, 0.95) 28%,
+    /* oscuro fuerte */ rgba(12, 11, 23, 0.7) 55%,
+    /* se afloja */ rgba(12, 11, 23, 0.3) 78%,
+    /* ya casi claro */ var(--bg) 100% /* fondo gris de la página */
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.75rem;
+  position: relative;
+  z-index: 1; /* 👈 por encima del ::after */
+}
+
+/* ============================
+   HERO – Animaciones sutiles
+============================ */
+
+/* Estado inicial: leve desplazamiento y fade */
+.hero-inner .hero-highlight,
+.hero-inner h1,
+.hero-inner p,
+.hero-inner .hero-cta-row {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Cuando se agrega la clase .hero-animate se disparan las animaciones */
+.hero-inner.hero-animate .hero-highlight {
+  animation: heroFadeUp 0.7s ease-out 0.05s forwards;
+}
+
+.hero-inner.hero-animate h1 {
+  animation: heroFadeUp 0.8s ease-out 0.18s forwards;
+}
+
+.hero-inner.hero-animate p {
+  animation: heroFadeUp 0.8s ease-out 0.32s forwards;
+}
+
+.hero-inner.hero-animate .hero-cta-row {
+  animation: heroFadeUp 0.8s ease-out 0.46s forwards;
+}
+
+/* Keyframes más suaves (sin “rebote”) */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hero h1 span {
+  color: #c7d2fe;
+}
+
+.hero p {
+  max-width: 40rem;
+  font-size: 0.98rem;
+  color: #e5e7eb;
+}
+
+.hero-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e5e7eb;
+}
+
+.hero-pill-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (min-width: 960px) {
+  .hero {
+    background-attachment: fixed;
+  }
+}
+
+.flag-pill {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 4px rgba(15, 23, 42, 0.8);
+}
+
+.flag-pill.it {
+  background: linear-gradient(
+    to right,
+    #008c45 0 33%,
+    #f4f5f0 33% 66%,
+    #cd212a 66% 100%
+  );
+}
+.flag-pill.ar {
+  background: linear-gradient(
+    to bottom,
+    #74acdf 0 33%,
+    #ffffff 33% 66%,
+    #74acdf 66% 100%
+  );
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* Botón "Sumarme a la red" en el hero */
+.hero .btn-ghost {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(248, 250, 252, 0.9);
+  color: #f9fafb;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+.hero .btn-ghost:hover {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(74, 222, 128, 0.95);
+  color: #bbf7d0;
+}
+
+/* =========================================================
+   BUSCADOR MINIMALISTA
+========================================================= */
+
+.search-section {
+  position: relative;
+  z-index: 2; /* encima de todo */
+  margin-top: -70px; /* probá -70/-80 hasta que te guste */
+  padding-top: 3.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.search-card {
+  width: 100%;
+  max-width: 700px;
+}
+
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.search-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: conic-gradient(from 180deg, #22c55e, #22d3ee, #eab308, #22c55e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #020617;
+  font-size: 0.78rem;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+/* =========================================================
+   SECCIONES GENERALES
+========================================================= */
+
+section {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: 3.2rem 1.5rem;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  color: #f9fafb;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #9ca3af;
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+}
+
+/* =========================================================
+   MAPAS ITALIA–MENDOZA (NUEVA VERSIÓN)
+========================================================= */
+
+.maps-section {
+  padding-top: 3.5rem;
+  text-align: center;
+}
+
+/* Textos un poco más oscuros en esta sección */
+.maps-section .section-title {
+  color: #f9fafb;
+}
+
+.maps-section .section-subtitle,
+.maps-caption {
+  color: #9ca3af;
+}
+
+/* Layout principal: Italia | flechas | Mendoza */
+.maps-visual {
+  margin-top: 2.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1.1fr);
+  gap: 2.8rem;
+  align-items: center;
+}
+
+/* Lados Italia/Mendoza */
+.maps-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-align: left;
+}
+
+/* Mapas: imágenes sin recuadro */
+.maps-image-frame {
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px; /* un poco de aire alrededor del mapa */
+}
+
+/* Mapas: mostrar el mapa completo sin recortes */
+.maps-image {
+  display: block;
+  max-width: 100%;
+  max-height: 260px; /* podés subir/bajar este valor si querés más grande */
+  height: auto;
+  object-fit: contain; /* 👈 ahora se ve entero */
+  transform: none;
+  transition: transform 0.25s ease;
+}
+
+/* Opcional: un hover muy suave o nada */
+.maps-side:hover .maps-image {
+  transform: scale(
+    1.02
+  ); /* o directamente eliminá este bloque si no querés zoom */
+  box-shadow: none;
+}
+
+.maps-side-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Textos claros en la sección de mapas */
+.maps-side-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #f9fafb; /* título bien blanco */
+}
+
+.maps-side-text {
+  font-size: 0.9rem;
+  margin: 0;
+  color: #e5e7eb; /* texto clarito */
+}
+
+.maps-connector-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #ffffff; /* texto central más visible */
+  max-width: 14rem;
+}
+
+.maps-connector-svg {
+  width: 170px;
+  max-width: 100%;
+  filter: drop-shadow(0 0 14px rgba(34, 197, 94, 0.55));
+}
+
+/* Flechas animadas */
+/* Flechas: estado inicial (no animadas) */
+.arrow-path {
+  stroke-width: 4;
+  fill: none;
+  filter: url(#glow);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+/* Italia → Mendoza (verde) */
+.arrow-path-it-ar {
+  stroke: #22c55e;
+  marker-end: url(#arrow-head-green);
+}
+
+/* Mendoza → Italia (celeste) */
+.arrow-path-ar-it {
+  stroke: #22d3ee;
+  marker-end: url(#arrow-head-cyan);
+}
+
+/* Cuando el bloque entra en viewport se agrega .arrows-visible */
+.maps-connector-curved.arrows-visible .arrow-path-it-ar {
+  animation: drawArrow 1.6s ease-out forwards;
+}
+
+/* La segunda arranca un poco después */
+.maps-connector-curved.arrows-visible .arrow-path-ar-it {
+  animation: drawArrow 1.6s ease-out 0.6s forwards;
+}
+
+@keyframes drawArrow {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0; /* línea completa */
+    opacity: 1; /* se queda visible */
+  }
+}
+
+.maps-connector-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+  max-width: 14rem;
+}
+
+/* Texto de cierre */
+.maps-caption {
+  margin-top: 2.4rem;
+  font-size: 0.9rem;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------
+   Responsive
+--------------------------------------------- */
+
+@media (max-width: 960px) {
+  .maps-visual {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .maps-side {
+    text-align: center;
+  }
+
+  .maps-side-caption {
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .maps-image {
+    height: 200px;
+  }
+}
+
+/* =========================================================
+   TARJETAS (QUIÉNES SOMOS / IA / ETC.)
+========================================================= */
+
+/* =========================================================
+   TARJETAS (QUIÉNES SOMOS / IA / ETC.)
+========================================================= */
+
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+/* Base visual de la card (3D) */
+.card {
+  position: relative;
+  background: radial-gradient(
+    circle at 0 0,
+    #ffffff 0,
+    #f3f4f6 40%,
+    #e5e7eb 100%
+  );
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.4);
+  overflow: hidden;
+}
+
+/* Barra de luz superior */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -20%;
+  right: -20%;
+  height: 26px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  margin: 0;
+  color: #0f172a;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* Botón dentro de la card */
+.card-btn {
+  margin-top: 0.8rem;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.6);
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.card-btn::after {
+  content: "→";
+  font-size: 0.85rem;
+}
+
+.card-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  color: #020617;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Opcional: si todavía usás enlaces viejos, que parezcan botón texto */
+.card-footer-link {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+/* =============================
+   ANIMACIÓN EN ABANICO (CARITA FELIZ)
+   ============================= */
+.cards-3 .card {
+  opacity: 0;
+  transform: translateY(30px) rotate(0deg);
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+/* Cuando se activa la animación */
+.cards-3.animate-cards .card:nth-child(1) {
+  opacity: 1;
+  transform: translate(-20px, 0) rotate(-3deg);
+  transition-delay: 0.1s;
+}
+
+.cards-3.animate-cards .card:nth-child(2) {
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg);
+  transition-delay: 0.28s;
+}
+
+.cards-3.animate-cards .card:nth-child(3) {
+  opacity: 1;
+  transform: translate(20px, 0) rotate(3deg);
+  transition-delay: 0.45s;
+}
+
+/* =============================
+   Hover: las cards crecen un poco
+   ============================= */
+.cards-3.animate-cards .card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.8s ease;
+}
+
+/* Mantengo la posición/giro del abanico y sumo scale */
+.cards-3.animate-cards .card:nth-child(1):hover {
+  transform: translate(-20px, 0) rotate(-3deg) scale(1.03);
+  box-shadow: 0 26px 80px rgba(15, 23, 42, 0.4);
+}
+
+.cards-3.animate-cards .card:nth-child(2):hover {
+  transform: translate(0, 0) rotate(0deg) scale(1.03);
+  box-shadow: 0 26px 80px rgba(15, 23, 42, 0.4);
+}
+
+.cards-3.animate-cards .card:nth-child(3):hover {
+  transform: translate(20px, 0) rotate(3deg) scale(1.03);
+  box-shadow: 0 26px 80px rgba(15, 23, 42, 0.4);
+}
+
+/* Hover genérico: más profundidad sin tocar transform del abanico */
+.cards-3 .card:hover {
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.6);
+}
+
+/* =========================================================
+   OPORTUNIDADES (MARKETPLACE)
+========================================================= */
+
+.market-grid {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+/* Card base: blanca, 3D, texto oscuro */
+.market-card {
+  position: relative;
+  background: radial-gradient(
+    circle at 0 0,
+    #ffffff 0,
+    #f9fafb 45%,
+    #e5e7eb 100%
+  );
+  border-radius: 18px;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  box-shadow: 0 20px 55px rgba(15, 23, 42, 0.45);
+  color: #0f172a;
+  overflow: hidden;
+}
+
+/* Franja de luz superior sutil */
+.market-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -25%;
+  right: -25%;
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.market-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.12rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+  margin-bottom: 0.55rem;
+  font-weight: 600;
+}
+
+.market-title {
+  font-size: 0.98rem;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.market-meta {
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-bottom: 0.55rem;
+}
+
+.market-pill {
+  font-size: 0.78rem;
+  padding: 0.16rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  display: inline-flex;
+  align-items: center;
+  color: #374151;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* =============================
+   ANIMACIÓN: entrada R → L
+   ============================= */
+
+/* Estado inicial: un poco desplazadas y transparentes */
+.market-grid .market-card {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out,
+    box-shadow 0.25s ease;
+}
+
+/* Cuando el grid tiene la clase .animate-market, se acomodan */
+.market-grid.animate-market .market-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger: primero la de la derecha, luego centro, luego izquierda */
+.market-grid.animate-market .market-card:nth-child(3) {
+  transition-delay: 0s;
+}
+
+.market-grid.animate-market .market-card:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.market-grid.animate-market .market-card:nth-child(1) {
+  transition-delay: 0.24s;
+}
+
+/* Hover: un poquito más arriba y más sombra (sin romper la animación) */
+.market-grid .market-card:hover {
+  transform: translateX(0) translateY(-4px);
+  box-shadow: 0 28px 75px rgba(15, 23, 42, 0.6);
+}
+
+/* =========================================================
+   CARRUSEL DE CONVENIOS
+========================================================= */
+
+.carousel {
+  margin-top: 1.4rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.carousel-ctrl {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.carousel-item {
+  min-width: 220px;
+  max-width: 260px;
+  font-size: 0.85rem;
+  background: var(--bg-alt);
+  border-radius: 14px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+/* =========================================================
+   REVISTA / MAGAZINE
+========================================================= */
+
+/* ==== REVISTA / MAGAZINE – IMAGEN CON <img> ==== */
+.mag-main-img {
+  overflow: hidden;
+}
+
+.mag-main-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==== REVISTA / MAGAZINE – ESTILO DE LAS CARDS ==== */
+.mag-grid {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: 1.6fr 1.2fr;
+  gap: 1.2rem;
+}
+
+/* Estado visual + estado inicial de animación */
+.mag-main,
+.mag-side {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+
+  /* 👉 para el efecto de aparición */
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Layout interno */
+.mag-main {
+  display: grid;
+  grid-template-columns: 1.3fr 1.7fr;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.mag-main-body {
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mag-main-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.mag-main-body p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.mag-side {
+  padding: 1.2rem 1.4rem;
+}
+
+.mag-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mag-side-item strong {
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.mag-side-item .mag-meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+/* Tag “CASO REAL” */
+.mag-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6366f1;
+}
+
+/* ==== ANIMACIÓN (vuelve el efecto que tenías) ==== */
+.mag-grid.mag-animate .mag-main {
+  animation: magRiseBounce 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.mag-grid.mag-animate .mag-side {
+  animation: magRiseBounce 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s forwards;
+}
+
+@keyframes magRiseBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   CTA FINAL
+========================================================= */
+
+.cta-section {
+  text-align: center;
+  padding-bottom: 3.5rem;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  border-radius: var(--radius-xl);
+  padding: 2.4rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.35);
+}
+
+.cta-content h2 {
+  margin-top: 0;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.4);
+  background: #ffffff;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 960px) {
+  .maps-layout {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .map-panel {
+    text-align: left;
+  }
+
+  .maps-connector-text {
+    max-width: 18rem;
+  }
+
+  .cards-3,
+  .market-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mag-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mag-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .header-inner {
+    padding-inline: 1.2rem;
+    padding-left: calc(1.2rem + 56px);
+  }
+}
